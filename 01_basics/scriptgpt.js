@@ -15,13 +15,17 @@ addbtn.addEventListener('click' , (e) => {
         priority : priority,
         completed : false
      }
-      taskinput.value = "";
-      prioritysel.value = "Low";
-      if(tasks.some(t => t.name == taskname)){
+      if(tasks.some(t => t.name === taskname)){
         return;
       } // this removes the same character from appearing again..
+      taskinput.value = "";
+      prioritysel.value = "Low";
+     
      tasks.push(task);
      const li = document.createElement('li');
+     const delbtn = document.createElement('button');
+     delbtn.textContent = 'Delete';
+     li.appendChild(delbtn);
      li.textContent = task.name + '-' + task.priority;
      tasklis.appendChild(li);
      console.log(tasks);
